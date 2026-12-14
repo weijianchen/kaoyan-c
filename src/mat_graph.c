@@ -1,4 +1,14 @@
+#define MAXV 100
 //图的邻接矩阵表示法
+int adjMatrix[MAXV][MAXV];
+
+void initial_adjMatrix(int data[][MAXV], int vertices)
+{
+    for(int i = 0; i < vertices; i++)
+    {
+        for(int j = 0; j < vertices; j++) data[i][j] = 0;
+    }
+}
 
 //建立无向网络的邻接矩阵
 
