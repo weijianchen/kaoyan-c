@@ -65,16 +65,17 @@ void signal(semaphore){}
 semaphore hole = 0; //坑数量，初始为0
 semaphore tree = 0; //待浇水的树苗，初始为0
 semaphore tieqiu = 1; //可用工具铁锹的数量，初始为1
+semaphore max = 3; //最多可以同时挖三个坑
 
 void jia()
 {
     while(1){
-        if(hole <= 3){
-            wait(tieqiu);
-            //挖树坑;
-            signal(hole);
-            signal(tieqiu);
-        }
+        wait(max);
+        wait(tieqiu);
+        //挖树坑;
+        signal(tieqiu);
+        signal(hole);
+    
     }
 }
 
@@ -87,6 +88,7 @@ void yi()
         wait(tieqiu);
         //填土;
         signal(tieqiu);
+        signal(max);
         signal(tree);
     }
 }
